@@ -3,6 +3,7 @@ services:
     name: gaintrack-api
     runtime: docker
     plan: free
+    region: frankfurt
     rootDir: backend
     dockerfilePath: ./Dockerfile
     healthCheckPath: /health
