@@ -1,3 +1,5 @@
 .android-sdk/
-.impeccable/shots/
+.impeccable/
 .gradle-home/
+.agents/
+.codex/
