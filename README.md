@@ -65,11 +65,11 @@ All routes are served under `/api/v1`.
 | `GET` / `POST` | `/users/profile` | Read or create the user profile |
 | `GET` / `POST` | `/foods` | List or create foods |
 | `GET` | `/foods/search` | Search the catalog |
-| `GET` / `PUT` / `DELETE` | `/foods/{food_id}` | Read, update, delete a food |
+| `GET` / `DELETE` | `/foods/{food_id}` | Read or delete a food |
 | `POST` | `/foods/calculate` | Nutrition for a given quantity |
 | `GET` / `POST` | `/food-logs` | List or create meal entries |
 | `GET` | `/food-logs/daily-summary` | Totals for a given day |
-| `DELETE` | `/food-logs/{food_log_id}` | Delete a meal entry |
+| `GET` | `/food-logs/{food_log_id}` | Read a single meal entry |
 | `GET` / `POST` | `/weight-logs` | List or create weight entries |
 | `GET` | `/weight-logs/latest` | Latest weight entry |
 | `GET` | `/weight-logs/progress` | Progress toward the target weight |
@@ -106,7 +106,9 @@ EXPO_PUBLIC_API_URL=http://127.0.0.1:8001/api/v1 npx expo start
 
 ### Android release build
 
-Requires the Android SDK and a JDK. The script auto-detects the LAN IP when no API URL is given:
+Requires Node, a JDK and the Android SDK (with an NDK). The script runs `expo prebuild` when
+`frontend/android` is missing, writes `local.properties`, and auto-detects the LAN IP when no API
+URL is given:
 
 ```bash
 EXPO_PUBLIC_API_URL=https://gaintrack-api.onrender.com/api/v1 bash frontend/scripts/build-android.sh
@@ -126,6 +128,8 @@ See `backend/DEPLOY.md` for the full walkthrough.
 ## Testing
 
 ```bash
-cd backend && pytest
+cd backend
+pip install -r requirements-dev.txt
+pytest
 cd frontend && npx tsc --noEmit && npx expo lint
 ```
