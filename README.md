@@ -4,7 +4,18 @@
 
 [Live API](https://gaintrack-api.onrender.com/health) · [API docs](https://gaintrack-api.onrender.com/docs) · [Android build](#android-release-build)
 
-![GainTrack mobile](docs/screenshots/mobile.png)
+<p align="center">
+  <img src="docs/screenshots/mobile.png" width="230" alt="Food logging" />
+  <img src="docs/screenshots/mobile-dashboard.png" width="230" alt="Dashboard" />
+  <img src="docs/screenshots/mobile-profile.png" width="230" alt="Profile" />
+</p>
+
+<details>
+<summary>Desktop layout</summary>
+
+![Desktop layout](docs/screenshots/desktop.png)
+
+</details>
 
 ## Overview
 
@@ -133,3 +144,7 @@ pip install -r requirements-dev.txt
 pytest
 cd frontend && npx tsc --noEmit && npx expo lint
 ```
+
+## License
+
+MIT — see [LICENSE](LICENSE).
